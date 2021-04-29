@@ -13,7 +13,7 @@ has shown that people don't care much about the underlying company.
 ##### Pool: synonim to launchpool. Keeps tracks of all stakes, commitments and times.
 ##### Investor: entity whose money will be staked and committed to a pool.
 ##### Beneficiary: entity that is looking to raise funding.
-##### Proposal: terms and conditions of a funding. 
+##### Offer: terms and conditions of a funding. 
 
 ### Out of scope
 
@@ -24,24 +24,23 @@ has shown that people don't care much about the underlying company.
 ### Solution
 
 Initially, a launchpool is created by a beneficiary. It specifies a min and max commitment
-amount, a set of allowed tokens and an expiration time. With the pool created, and
-before the expiration time is reached, investors are allowed to `stake` their coins (transfer
-to the LaunchPool contract from their balance). The order in which stakes are received is
-important, as it will determine eventual participation and rewards. 
+amount, a set of allowed tokens, an expiration time and a number of days offer are
+available for. With the pool created, and before the expiration time is reached, investors
+are allowed to `stake` their coins (transfer to the LaunchPool contract from their balance).
+The order in which stakes are received is important, as it will determine eventual participation
+and rewards. 
 
-When the total staked amount in the pool surpasses `minCommitment` amount, the pool
-becomes elegible for `committing` to proposals. Proposals are made by beneficiaries, and
-they contain the terms and conditions for investors' participation on funding. For
-the current version, proposals are purely an off-chain entity. For each pool, only one
-proposal can be active at any point in time. Investors are then given the opportunity to
-`commit` their stakes to the proposal based in the order in which they were added.
-This means that for hot deals, not everyone who staked will have the chance to participate.
+An offer is made to a pool by a beneficiary, and it contains the terms and conditions
+for investors' participation on funding. Pools have only one active offer at any point in time.
+Investors are then given the opportunity to `commit` their stakes to the offer based in the
+order in which they were added. If the offer doesn't have the minimum commitment after 
+some time, it uncommits all amounts. For hot deals, not everyone who staked will have the chance
+to participate.
 
-If the LaunchPool stakes reach the desired amount, all 
-the committed funds are transfered to the beneficiary, all the unused stakes
-are returned, and the LaunchPool closes. If no proposal ever obtains
-the minimum desired amount, all stakes are returned and the LaunchPool
-is closed as well.
+After the commited amount has reached `minCommitment`, all the committed funds are
+available to be transfered to the beneficiary. Once these transfer happens, all
+unused stakes are returned, and the LaunchPool closes. If no proposal ever obtains
+the `minCommitment`, all stakes are returned and the LaunchPool is closed as well.
 
 ### Security Considerations
 
@@ -53,9 +52,3 @@ Oh man. Too many:
 4. Ethereum gets hacked.
 5. User's metamaks or wallet gets hacked.
 6. Our backend server gets hacked.
-
-
-### Questions:
-
-1. What is min/maxCommitment? Is it the total amount for a proposal to pass, the min amount
-that a user can commit, or the min staked amount before proposals can be put to vote?
